@@ -1,177 +1,104 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Task 1 - Expense Tracker</title>
-
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: linear-gradient(to right, #74ebd5, #9face6);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-        }
-
-        .container {
-            background: white;
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-            text-align: center;
-            width: 300px;
-            animation: fadeIn 0.8s ease-in-out;
-        }
-
-        h1 {
-            margin-bottom: 10px;
-            color: #333;
-        }
-
-        input {
-            width: 90%;
-            padding: 10px;
-            margin: 10px 0;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            outline: none;
-            transition: 0.3s;
-        }
-
-        input:focus {
-            border-color: #6c63ff;
-            transform: scale(1.02);
-        }
-
-        button {
-            width: 100%;
-            padding: 10px;
-            background: #6c63ff;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 16px;
-            transition: 0.3s;
-        }
-
-        button:hover {
-            background: #4e47d6;
-            transform: scale(1.05);
-        }
-
-        p {
-            font-size: 14px;
-            color: #666;
-        }
-
-        /* Shake animation */
-        .shake {
-            animation: shake 0.4s;
-            border: 1px solid red !important;
-        }
-
-        @keyframes shake {
-            0% { transform: translateX(0); }
-            25% { transform: translateX(-5px); }
-            50% { transform: translateX(5px); }
-            75% { transform: translateX(-5px); }
-            100% { transform: translateX(0); }
-        }
-
-        /* Fade in */
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Success message */
-        .success {
-            color: green;
-            margin-top: 10px;
-            font-weight: bold;
-            animation: fadeIn 0.5s ease-in-out;
-        }
-
-        /* Amount animation */
-        .amount-success {
-            border: 2px solid #28a745 !important;
-            animation: pulse 0.6s ease-in-out;
-            box-shadow: 0 0 10px rgba(40, 167, 69, 0.4);
-        }
-
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-            100% { transform: scale(1); }
-        }
-    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional E-Commerce Website</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<div class="container">
-    <h1>Expense Tracker 💰</h1>
-    <p>Track your daily expenses easily</p>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <h2>ShopEase</h2>
+        </div>
 
-    <input type="text" id="desc" placeholder="Enter Description">
-    <input type="number" id="amt" placeholder="Enter Amount">
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Products</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+        </nav>
+    </header>
 
-    <button onclick="addTransaction()">Add Transaction</button>
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Welcome to ShopEase</h1>
+        <p>
+            Discover premium quality products at affordable prices.
+            Shop the latest collections with fast delivery and secure payments.
+        </p>
 
-    <p id="msg"></p>
-</div>
+        <img src="images/banner.jpg.png" alt="Shopping Banner">
 
-<script>
-function addTransaction() {
-    let desc = document.getElementById("desc");
-    let amt = document.getElementById("amt");
-    let msg = document.getElementById("msg");
+        <br><br>
 
-    msg.innerHTML = "";
+        <button onclick="showMessage()">Shop Now</button>
+    </section>
 
-    // Validation
-    if (desc.value.trim() === "") {
-        errorEffect(desc, "Enter description!");
-        return;
-    }
+    <!-- Featured Products -->
+    <section class="products">
 
-    if (amt.value === "" || amt.value <= 0) {
-        errorEffect(amt, "Enter valid amount!");
-        return;
-    }
+        <h2>Featured Products</h2>
 
-    // Amount animation
-    amt.classList.add("amount-success");
-    setTimeout(() => {
-        amt.classList.remove("amount-success");
-    }, 600);
+        <div class="product-container">
 
-    // Success message
-    msg.style.color = "green";
-    msg.innerHTML = "Transaction Added Successfully! ✔";
+            <div class="product-card">
+                <img src="images/product1.jpg.png" alt="Gaming Laptop">
+                <h3>Gaming Laptop</h3>
+                <p>₹79,999</p>
+                <a href="#">Buy Now</a>
+            </div>
 
-    // Clear inputs
-    desc.value = "";
-    amt.value = "";
-}
+            <div class="product-card">
+                <img src="images/product2.jpg.png" alt="Smartphone">
+                <h3>Smartphone</h3>
+                <p>₹24,999</p>
+                <a href="#">Buy Now</a>
+            </div>
 
-function errorEffect(input, message) {
-    input.classList.add("shake");
-    setTimeout(() => input.classList.remove("shake"), 400);
+            <div class="product-card">
+                <img src="images/product3.jpg.png" alt="Headphones">
+                <h3>Wireless Headphones</h3>
+                <p>₹3,999</p>
+                <a href="#">Buy Now</a>
+            </div>
 
-    let msg = document.getElementById("msg");
-    msg.style.color = "red";
-    msg.innerHTML = message;
-}
-</script>
+        </div>
+
+    </section>
+
+    <!-- About -->
+    <section class="about">
+        <h2>About Us</h2>
+
+        <p>
+            ShopEase is a modern e-commerce platform offering quality products,
+            secure online shopping, and excellent customer support.
+            Our goal is to provide the best shopping experience to our customers.
+        </p>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact">
+
+        <h2>Contact Us</h2>
+
+        <p>Email : support@shopease.com</p>
+        <p>Phone : +91 9876543210</p>
+
+        <a href="https://www.instagram.com/" target="_blank">Instagram</a> |
+        <a href="https://www.facebook.com/" target="_blank">Facebook</a>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 ShopEase. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
 
 </body>
 </html>
